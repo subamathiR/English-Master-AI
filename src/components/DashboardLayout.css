@@ -1,0 +1,29 @@
+.dashboard-layout {
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+.dashboard-main {
+  padding-top: 72px;
+  min-height: 100vh;
+  transition: margin-left 0.3s ease;
+}
+
+.dashboard-main.with-sidebar {
+  margin-left: 260px;
+}
+
+.dashboard-content {
+  padding: 2rem;
+  max-width: 1400px;
+}
+
+@media (max-width: 768px) {
+  .dashboard-main.with-sidebar {
+    margin-left: 0;
+  }
+
+  .dashboard-content {
+    padding: 1rem;
+  }
+}
