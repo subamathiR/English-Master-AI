@@ -197,8 +197,33 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const loginWithGoogle = async (googleData) => {
+    try {
+      const response = await fetch('/api/auth/google', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(googleData)
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        toast.error(data.message || 'Google login failed.');
+        return { success: false, error: data.message };
+      }
+
+      localStorage.setItem('em-token', data.token);
+      setUser(data.user);
+      toast.success(`Welcome back, ${data.user.name}!`);
+      return { success: true, user: data.user, isNewUser: data.isNewUser };
+    } catch (error) {
+      console.error('Google login error:', error);
+      toast.error('Network error during Google login.');
+      return { success: false, error: 'Network error.' };
+    }
+  };
+
   return (
-    <AuthContext.Provider value={{ user, isLoading, login, register, logout, completeActivity, updateProfileDetails }}>
+    <AuthContext.Provider value={{ user, isLoading, login, register, logout, completeActivity, updateProfileDetails, loginWithGoogle }}>
       {children}
     </AuthContext.Provider>
   );

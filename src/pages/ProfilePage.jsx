@@ -22,12 +22,14 @@ export default function ProfilePage() {
 
   // Form states
   const [fullName, setFullName] = useState('');
+  const [gender, setGender] = useState('');
   const [speechRate, setSpeechRate] = useState(1.0);
   const [emailAlerts, setEmailAlerts] = useState(true);
 
   useEffect(() => {
     if (user) {
       setFullName(user.name);
+      setGender(user.gender || '');
     }
   }, [user]);
 
@@ -37,7 +39,8 @@ export default function ProfilePage() {
 
   const handleSaveSettings = () => {
     updateProfileDetails({
-      name: fullName
+      name: fullName,
+      gender: gender
     });
   };
 
@@ -51,8 +54,14 @@ export default function ProfilePage() {
 
         {/* Profile Card Header */}
         <div className="card-gradient" style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
-          <div style={{ fontSize: '4.5rem', background: 'var(--bg-glass)', width: 100, height: 100, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid var(--border-color)' }}>
-            {user.avatar || '👩‍🎤'}
+          <div style={{ background: 'var(--bg-glass)', width: 100, height: 100, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid var(--border-color)', overflow: 'hidden' }}>
+            {user.avatar && user.avatar.startsWith('http') ? (
+              <img src={user.avatar} alt={user.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            ) : (
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', background: 'linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%)', color: 'white' }}>
+                <User size={48} />
+              </div>
+            )}
           </div>
           <div>
             <h2 style={{ fontSize: '1.75rem', fontWeight: 900, color: 'var(--text-primary)' }}>{user.name}</h2>
@@ -108,6 +117,20 @@ export default function ProfilePage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                 />
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                <label style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Gender</label>
+                <select
+                  className="input-field"
+                  value={gender}
+                  onChange={(e) => setGender(e.target.value)}
+                >
+                  <option value="">Select Gender</option>
+                  <option value="male">Male (Boy Illustration)</option>
+                  <option value="female">Female (Girl Illustration)</option>
+                  <option value="other">Other / Prefer not to say</option>
+                </select>
               </div>
 
               {/* Theme toggle */}

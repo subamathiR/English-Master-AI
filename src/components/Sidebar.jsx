@@ -81,8 +81,14 @@ export default function Sidebar() {
     >
       {/* User Card */}
       <div className="sidebar-user">
-        <div className="sidebar-avatar">
-          {user.name.charAt(0)}
+        <div className="sidebar-avatar" style={{ overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          {user.avatar && user.avatar.startsWith('http') ? (
+            <img src={user.avatar} alt={user.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          ) : (
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', background: 'linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%)', color: 'white' }}>
+              <User size={18} />
+            </div>
+          )}
         </div>
         <AnimatePresence>
           {!collapsed && (

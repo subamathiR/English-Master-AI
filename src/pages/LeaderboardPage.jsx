@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Trophy, Flame, TrendingUp, Sparkles, Award, RefreshCw } from 'lucide-react';
+import { Trophy, Flame, TrendingUp, Sparkles, Award, RefreshCw, User } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import DashboardLayout from '../components/DashboardLayout';
 
@@ -74,7 +74,13 @@ export default function LeaderboardPage() {
             {/* Rank 2 */}
             <div className="card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '1.5rem 1rem', textAlign: 'center', background: topThree[1].active ? 'linear-gradient(180deg, rgba(124,58,237,0.08) 0%, rgba(255,255,255,0.05) 100%)' : 'linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.05) 100%)', order: 1, border: topThree[1].active ? '1px solid var(--primary)' : undefined }}>
               <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>🥈</div>
-              <span style={{ fontSize: '2.5rem', marginBottom: '0.25rem' }}>{topThree[1].avatar}</span>
+              {topThree[1].avatar && topThree[1].avatar.startsWith('http') ? (
+                <img src={topThree[1].avatar} alt={topThree[1].name} style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover', marginBottom: '0.25rem' }} />
+              ) : (
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '48px', height: '48px', borderRadius: '50%', background: 'linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%)', color: 'white', marginBottom: '0.25rem' }}>
+                  <User size={20} />
+                </div>
+              )}
               <h4 style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--text-primary)', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap', width: '100%' }}>
                 {topThree[1].name}{topThree[1].active ? ' (You)' : ''}
               </h4>
@@ -87,7 +93,13 @@ export default function LeaderboardPage() {
             {/* Rank 1 */}
             <div className="card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '2rem 1rem', textAlign: 'center', background: topThree[0].active ? 'linear-gradient(180deg, rgba(124,58,237,0.1) 0%, rgba(245,158,11,0.05) 100%)' : 'linear-gradient(180deg, rgba(245,158,11,0.05) 0%, rgba(255,255,255,0.05) 100%)', border: `1px solid ${topThree[0].active ? 'var(--primary)' : 'rgba(245,158,11,0.3)'}`, order: 2 }}>
               <div style={{ fontSize: '3rem', marginBottom: '0.5rem', filter: 'drop-shadow(0 0 10px rgba(245,158,11,0.4))' }}>👑</div>
-              <span style={{ fontSize: '3rem', marginBottom: '0.25rem' }}>{topThree[0].avatar}</span>
+              {topThree[0].avatar && topThree[0].avatar.startsWith('http') ? (
+                <img src={topThree[0].avatar} alt={topThree[0].name} style={{ width: '56px', height: '56px', borderRadius: '50%', objectFit: 'cover', marginBottom: '0.25rem', border: '2px solid var(--accent-gold)' }} />
+              ) : (
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '56px', height: '56px', borderRadius: '50%', background: 'linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%)', color: 'white', marginBottom: '0.25rem', border: '2px solid var(--accent-gold)' }}>
+                  <User size={24} />
+                </div>
+              )}
               <h4 style={{ fontWeight: 900, fontSize: '1.1rem', color: 'var(--text-primary)', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap', width: '100%' }}>
                 {topThree[0].name}{topThree[0].active ? ' (You)' : ''}
               </h4>
@@ -100,7 +112,13 @@ export default function LeaderboardPage() {
             {/* Rank 3 */}
             <div className="card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '1.5rem 1rem', textAlign: 'center', background: topThree[2].active ? 'linear-gradient(180deg, rgba(124,58,237,0.08) 0%, rgba(255,255,255,0.05) 100%)' : 'linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.05) 100%)', order: 3, border: topThree[2].active ? '1px solid var(--primary)' : undefined }}>
               <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>🥉</div>
-              <span style={{ fontSize: '2.5rem', marginBottom: '0.25rem' }}>{topThree[2].avatar}</span>
+              {topThree[2].avatar && topThree[2].avatar.startsWith('http') ? (
+                <img src={topThree[2].avatar} alt={topThree[2].name} style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover', marginBottom: '0.25rem' }} />
+              ) : (
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '48px', height: '48px', borderRadius: '50%', background: 'linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%)', color: 'white', marginBottom: '0.25rem' }}>
+                  <User size={20} />
+                </div>
+              )}
               <h4 style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--text-primary)', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap', width: '100%' }}>
                 {topThree[2].name}{topThree[2].active ? ' (You)' : ''}
               </h4>
@@ -145,7 +163,13 @@ export default function LeaderboardPage() {
                 </span>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                  <span style={{ fontSize: '1.5rem' }}>{u.avatar}</span>
+                  {u.avatar && u.avatar.startsWith('http') ? (
+                    <img src={u.avatar} alt={u.name} style={{ width: '32px', height: '32px', borderRadius: '50%', objectFit: 'cover' }} />
+                  ) : (
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '32px', height: '32px', borderRadius: '50%', background: 'linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%)', color: 'white' }}>
+                      <User size={14} />
+                    </div>
+                  )}
                   <div>
                     <span style={{ fontWeight: u.active ? 800 : 600, color: u.active ? 'var(--primary-light)' : 'var(--text-primary)' }}>
                       {u.name}

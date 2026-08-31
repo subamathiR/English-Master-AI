@@ -9,13 +9,25 @@ const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 // PUT /api/users/profile — Update profile details
 router.put('/profile', authenticate, async (req, res) => {
   try {
-    const { name, country, studyGoal, avatar } = req.body;
+    const { name, country, studyGoal, avatar, gender } = req.body;
     const user = await User.findById(req.user._id);
     if (!user) return res.status(404).json({ message: 'User not found.' });
 
     if (name) user.name = name;
     if (country) user.country = country;
     if (studyGoal) user.studyGoal = studyGoal;
+    
+    if (gender !== undefined) {
+      user.gender = gender;
+      if (gender === 'male') {
+        user.avatar = 'https://avatar.iran.liara.run/public/boy';
+      } else if (gender === 'female') {
+        user.avatar = 'https://avatar.iran.liara.run/public/girl';
+      } else if (gender === 'other') {
+        user.avatar = '👤';
+      }
+    }
+    
     if (avatar) user.avatar = avatar;
 
     await user.save();

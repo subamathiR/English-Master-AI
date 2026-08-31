@@ -153,8 +153,14 @@ export default function Navbar() {
                     {user.xp.toLocaleString()}
                   </span>
                 </div>
-                <div className="avatar-circle">
-                  {user.name.charAt(0).toUpperCase()}
+                <div className="avatar-circle" style={{ overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  {user.avatar && user.avatar.startsWith('http') ? (
+                    <img src={user.avatar} alt={user.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  ) : (
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', background: 'linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%)', color: 'white' }}>
+                      <User size={16} />
+                    </div>
+                  )}
                 </div>
               </button>
 
@@ -168,8 +174,14 @@ export default function Navbar() {
                     transition={{ duration: 0.15 }}
                   >
                     <div className="user-dropdown-header">
-                      <div className="avatar-circle avatar-circle-lg">
-                        {user.name.charAt(0).toUpperCase()}
+                      <div className="avatar-circle avatar-circle-lg" style={{ overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        {user.avatar && user.avatar.startsWith('http') ? (
+                          <img src={user.avatar} alt={user.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        ) : (
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', background: 'linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%)', color: 'white' }}>
+                            <User size={24} />
+                          </div>
+                        )}
                       </div>
                       <div>
                         <p className="user-name">{user.name}</p>

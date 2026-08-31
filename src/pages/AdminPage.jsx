@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ShieldAlert, Users, Server, Database, Activity, Search, Trash, MessageSquare, BookOpen } from 'lucide-react';
+import { ShieldAlert, Users, Server, Database, Activity, Search, Trash, MessageSquare, BookOpen, User } from 'lucide-react';
 import DashboardLayout from '../components/DashboardLayout';
 import { useAuth } from '../contexts/AuthContext';
 import toast from 'react-hot-toast';
@@ -157,7 +157,13 @@ export default function AdminPage() {
                 {usersList.map(u => (
                   <tr key={u.id} style={{ borderBottom: '1px solid var(--border-color)', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
                     <td style={{ padding: '1rem', color: 'var(--text-primary)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <span style={{ fontSize: '1.25rem' }}>{u.avatar || '👤'}</span>
+                      {u.avatar && u.avatar.startsWith('http') ? (
+                        <img src={u.avatar} alt={u.name} style={{ width: '24px', height: '24px', borderRadius: '50%', objectFit: 'cover' }} />
+                      ) : (
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '24px', height: '24px', borderRadius: '50%', background: 'linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%)', color: 'white' }}>
+                          <User size={12} />
+                        </div>
+                      )}
                       {u.name}
                     </td>
                     <td style={{ padding: '1rem' }}>{u.email}</td>
