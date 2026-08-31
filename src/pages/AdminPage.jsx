@@ -3,6 +3,7 @@ import { ShieldAlert, Users, Server, Database, Activity, Search, Trash, MessageS
 import DashboardLayout from '../components/DashboardLayout';
 import { useAuth } from '../contexts/AuthContext';
 import toast from 'react-hot-toast';
+import { API_BASE_URL } from '../config';
 
 export default function AdminPage() {
   const { user, logout } = useAuth();
@@ -20,7 +21,7 @@ export default function AdminPage() {
     if (!token) return;
     try {
       // 1. Fetch users list with search filter
-      const usersRes = await fetch(`/api/admin/users?search=${encodeURIComponent(search)}`, {
+      const usersRes = await fetch(`${API_BASE_URL}/api/admin/users?search=${encodeURIComponent(search)}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (usersRes.ok) {
@@ -29,7 +30,7 @@ export default function AdminPage() {
       }
 
       // 2. Fetch stats
-      const statsRes = await fetch('/api/admin/stats', {
+      const statsRes = await fetch(`${API_BASE_URL}/api/admin/stats`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (statsRes.ok) {
@@ -52,7 +53,7 @@ export default function AdminPage() {
     if (window.confirm('Are you sure you want to suspend this user account?')) {
       const token = localStorage.getItem('em-token');
       try {
-        const response = await fetch(`/api/admin/users/${id}`, {
+        const response = await fetch(`${API_BASE_URL}/api/admin/users/${id}`, {
           method: 'DELETE',
           headers: { 'Authorization': `Bearer ${token}` }
         });

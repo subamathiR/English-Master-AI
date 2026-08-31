@@ -4,6 +4,7 @@ import { Brain, Send, User, Sparkles, RotateCcw, Copy, ThumbsUp, ThumbsDown, Lig
 import DashboardLayout from '../components/DashboardLayout';
 import { useAuth } from '../contexts/AuthContext';
 import toast from 'react-hot-toast';
+import { API_BASE_URL } from '../config';
 
 const suggestions = [
   'Correct my sentence: "I have went to school yesterday"',
@@ -81,7 +82,7 @@ export default function AITutorPage() {
       const token = localStorage.getItem('em-token');
       if (!token) return;
       try {
-        const response = await fetch('/api/ai/history', {
+        const response = await fetch(`${API_BASE_URL}/api/ai/history`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (response.ok) {
@@ -114,7 +115,7 @@ export default function AITutorPage() {
 
     const token = localStorage.getItem('em-token');
     try {
-      const response = await fetch('/api/ai/chat', {
+      const response = await fetch(`${API_BASE_URL}/api/ai/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -152,7 +153,7 @@ export default function AITutorPage() {
     const token = localStorage.getItem('em-token');
     if (window.confirm('Are you sure you want to clear your conversation history?')) {
       try {
-        const response = await fetch('/api/ai/history', {
+        const response = await fetch(`${API_BASE_URL}/api/ai/history`, {
           method: 'DELETE',
           headers: { 'Authorization': `Bearer ${token}` }
         });

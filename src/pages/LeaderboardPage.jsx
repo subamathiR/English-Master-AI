@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Trophy, Flame, TrendingUp, Sparkles, Award, RefreshCw, User } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import DashboardLayout from '../components/DashboardLayout';
+import { API_BASE_URL } from '../config';
 
 export default function LeaderboardPage() {
   const { user } = useAuth();
@@ -32,7 +33,7 @@ export default function LeaderboardPage() {
 
   const loadLeaderboard = async () => {
     try {
-      const response = await fetch('/api/leaderboard');
+      const response = await fetch(`${API_BASE_URL}/api/leaderboard`);
       if (response.ok) {
         const data = await response.json();
         const ranked = data.leaderboard.map(u => ({
